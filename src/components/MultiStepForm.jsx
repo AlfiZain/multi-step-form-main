@@ -7,13 +7,18 @@ import PlanInput from './PlanInput';
 import AddOnsInput from './AddOnsInput';
 import Summary from './Summary';
 import ResultSection from './ResultSection';
+import {
+  partialValidation,
+  validate,
+  validateAll,
+} from '../utils/formValidation';
 
 export default function MultiStepForm() {
   const [step, setStep] = useState(1);
   const [isSubscribe, setIsSubscribe] = useState(false);
   const plans = [
     { name: 'Arcade', price: 9 },
-    { name: 'Advance', price: 12 },
+    { name: 'Advanced', price: 12 },
     { name: 'Pro', price: 15 },
   ];
   const addOns = [
@@ -33,37 +38,6 @@ export default function MultiStepForm() {
   });
 
   const [error, setError] = useState({});
-
-  const validate = (name, value) => {
-    if (Array.isArray(value)) {
-      if (!value.length) {
-        return 'Please select at least one option';
-      }
-      return '';
-    }
-
-    if (typeof value === 'string') {
-      if (!value.trim()) {
-        return 'This field is required';
-      }
-
-      if (name === 'email') {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(value)) {
-          return 'Please enter a valid email address';
-        }
-      }
-
-      if (name === 'phone') {
-        const phoneRegex = /^\+?\d{9,15}$/;
-        if (!phoneRegex.test(value)) {
-          return 'Please enter a valid phone number';
-        }
-      }
-    }
-
-    return '';
-  };
 
   const handleChange = (event) => {
     const { name, type, value, checked } = event.target;
@@ -90,27 +64,6 @@ export default function MultiStepForm() {
     });
   };
 
-  const partialValidation = (inputNames) => {
-    const newErrors = {};
-    const keys = Object.keys(form).filter((key) => inputNames.includes(key));
-    keys.forEach((key) => {
-      const errorMessage = validate(key, form[key]);
-      if (errorMessage) newErrors[key] = errorMessage;
-    });
-    setError(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const validateAll = () => {
-    const newErrors = {};
-    for (const key in form) {
-      const errorMessage = validate(key, form[key]);
-      if (errorMessage) newErrors[key] = errorMessage;
-    }
-    setError(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
   const handleRedirectStep = (step) => {
     setStep(step);
   };
@@ -121,17 +74,25 @@ export default function MultiStepForm() {
 
   const handleNextStepClick = () => {
     if (step === 1) {
-      if (!partialValidation(['name', 'email', 'phone'])) return;
+      const { isValid, errors } = partialValidation(form, [
+        'name',
+        'email',
+        'phone',
+      ]);
+      if (!isValid) return setError(errors);
     } else if (step === 2) {
-      if (!partialValidation(['plan', 'isYearly'])) return;
+      const { isValid, errors } = partialValidation(form, ['plan', 'isYearly']);
+      if (!isValid) return setError(errors);
     } else {
-      if (!partialValidation(['addOns'])) return;
+      const { isValid, errors } = partialValidation(form, ['addOns']);
+      if (!isValid) return setError(errors);
     }
     setStep((prev) => prev + 1);
   };
 
   const handleConfirmClick = () => {
-    if (!validateAll()) return;
+    const { isValid, errors } = validateAll(form);
+    if (!isValid) return setError(errors);
     setIsSubscribe(true);
   };
 

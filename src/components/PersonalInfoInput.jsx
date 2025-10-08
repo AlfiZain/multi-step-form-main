@@ -30,7 +30,7 @@ export default function PersonalInfoInput({ form, error, onChange }) {
       </div>
       <div>
         <div className="flex items-center justify-between gap-4">
-          <label htmlFor="name" className="shrink-0 font-medium text-Blue-950">
+          <label htmlFor="email" className="shrink-0 font-medium text-Blue-950">
             Email Address
           </label>
           {error?.email && (
@@ -51,7 +51,7 @@ export default function PersonalInfoInput({ form, error, onChange }) {
       </div>
       <div>
         <div className="flex items-center justify-between gap-4">
-          <label htmlFor="name" className="shrink-0 font-medium text-Blue-950">
+          <label htmlFor="phone" className="shrink-0 font-medium text-Blue-950">
             Phone Number
           </label>
           {error?.phone && (

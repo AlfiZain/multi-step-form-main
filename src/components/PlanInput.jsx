@@ -48,7 +48,10 @@ export default function PlanInput({ plans, multiplier, form, onChange }) {
         >
           Monthly
         </span>
-        <label className="inline-flex cursor-pointer">
+        <label
+          className="inline-flex cursor-pointer"
+          aria-label="toggle monthly yearly plan"
+        >
           <input
             type="checkbox"
             name="isYearly"
