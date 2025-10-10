@@ -5,7 +5,6 @@ export function useInput(initialValue = '') {
 
   const handleChangeValue = (event) => {
     const { type, value, checked } = event.target;
-    // console.log(event.target);
 
     if (type === 'checkbox') {
       setValue((prev) => {

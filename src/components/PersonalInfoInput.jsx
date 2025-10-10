@@ -2,7 +2,7 @@ export default function PersonalInfoInput({ form, error, onChange }) {
   return (
     <div className="flex flex-col gap-y-4 rounded-xl bg-White px-6 py-8">
       <h2 className="text-2xl font-bold text-Blue-950 md:text-3xl lg:text-4xl">
-        Personal Info
+        Personal info
       </h2>
       <p className="font-medium">
         Please provide your name, email address, and phone number.

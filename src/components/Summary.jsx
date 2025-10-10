@@ -16,7 +16,6 @@ export default function Summary({
   const total = form.isYearly
     ? (Number(selectedPlan.price) + Number(totalAddOns)) * multiplier
     : Number(selectedPlan.price) + Number(totalAddOns);
-  console.log(total);
   return (
     <div className="flex flex-col gap-y-4 rounded-xl bg-White px-6 py-8">
       <h2 className="text-2xl font-bold text-Blue-950 md:text-3xl lg:text-4xl">
